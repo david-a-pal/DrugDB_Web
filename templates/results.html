@@ -58,7 +58,7 @@
                         </a>
                     </td>
                     <td><code>{{ row.molecular_formula or '—' }}</code></td>
-                    <td>{{ row.molecular_weight or '—' }}</td>
+                    <td>{{ '%.2f'|format(row.molecular_weight|float) if row.molecular_weight is not none else '—' }}</td>
                     <td class="small font-monospace">{{ row.inchikey or '—' }}</td>
                     <td>
                         <span class="badge bg-success">{{ row.active_assays or 0 }} active</span>

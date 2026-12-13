@@ -29,7 +29,7 @@
             </div>
             <div class="col-md-3">
                 <div class="text-muted small">Molecular Weight</div>
-                <div class="fw-semibold">{{ drug.molecular_weight ~ ' g/mol' if drug.molecular_weight else '—' }}</div>
+                <div class="fw-semibold">{{ ('%.2f'|format(drug.molecular_weight|float)) ~ ' g/mol' if drug.molecular_weight is not none else '—' }}</div>
             </div>
             <div class="col-md-3">
                 <div class="text-muted small">PubChem CID</div>
