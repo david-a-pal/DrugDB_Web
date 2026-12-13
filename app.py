@@ -77,7 +77,7 @@ def results():
         sql = """
             SELECT d.ID AS drug_id, d.name,
                    COALESCE(p.molecular_formula, d.molecular_formula) AS molecular_formula,
-                   COALESCE(p.molecular_weight, d.molecular_weight) AS molecular_weight,
+                   COALESCE(d.molecular_weight, p.molecular_weight) AS molecular_weight,
                    p.pubchem_cid, p.inchikey, p.pubchem_url,
                    COUNT(DISTINCT b.bioactivity_id) AS total_assays,
                    SUM(CASE WHEN LOWER(b.activity_outcome) = 'active' THEN 1 ELSE 0 END) AS active_assays,
@@ -95,7 +95,7 @@ def results():
         sql = """
             SELECT d.ID AS drug_id, d.name,
                    COALESCE(p.molecular_formula, d.molecular_formula) AS molecular_formula,
-                   COALESCE(p.molecular_weight, d.molecular_weight) AS molecular_weight,
+                   COALESCE(d.molecular_weight, p.molecular_weight) AS molecular_weight,
                    p.pubchem_cid, p.inchikey, p.pubchem_url,
                    COUNT(DISTINCT b.bioactivity_id) AS total_assays,
                    SUM(CASE WHEN LOWER(b.activity_outcome) = 'active' THEN 1 ELSE 0 END) AS active_assays,
@@ -117,7 +117,7 @@ def results():
         sql = """
             SELECT d.ID AS drug_id, d.name,
                    COALESCE(p.molecular_formula, d.molecular_formula) AS molecular_formula,
-                   COALESCE(p.molecular_weight, d.molecular_weight) AS molecular_weight,
+                   COALESCE(d.molecular_weight, p.molecular_weight) AS molecular_weight,
                    p.pubchem_cid, p.inchikey, p.pubchem_url,
                    COUNT(DISTINCT b.bioactivity_id) AS total_assays,
                    SUM(CASE WHEN LOWER(b.activity_outcome) = 'active' THEN 1 ELSE 0 END) AS active_assays,
@@ -176,7 +176,7 @@ def drug_detail(drug_id):
     cursor.execute("""
         SELECT d.ID AS drug_id, d.name,
                COALESCE(p.molecular_formula, d.molecular_formula) AS molecular_formula,
-               COALESCE(p.molecular_weight, d.molecular_weight) AS molecular_weight,
+               COALESCE(d.molecular_weight, p.molecular_weight) AS molecular_weight,
                p.pubchem_cid, p.iupac_name, p.canonical_smiles,
                p.inchikey, p.pubchem_url, p.retrieved_at
         FROM drug d
@@ -236,7 +236,7 @@ def api_drug(query):
     cursor.execute("""
         SELECT d.ID AS drug_id, d.name,
                COALESCE(p.molecular_formula, d.molecular_formula) AS molecular_formula,
-               CAST(COALESCE(p.molecular_weight, d.molecular_weight) AS FLOAT) AS molecular_weight,
+               CAST(COALESCE(d.molecular_weight, p.molecular_weight) AS FLOAT) AS molecular_weight,
                p.pubchem_cid, p.iupac_name, p.canonical_smiles,
                p.inchikey, p.pubchem_url
         FROM drug d
