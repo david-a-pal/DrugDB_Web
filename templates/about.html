@@ -1,30 +1,91 @@
 {% extends "base.html" %}
-{% block title %}About & REST API — PharmaChemDB{% endblock %}
+{% block title %}About & API Docs — PharmaChemDB{% endblock %}
 
 {% block content %}
-<div class="card shadow-sm border-0 mb-4">
+<div class="card mb-4">
     <div class="card-body p-4">
-        <h2 class="fw-bold text-primary">About PharmaChemDB</h2>
-        <p>
-            <strong>PharmaChemDB</strong> was developed for the FHNW School of Life Sciences course
-            <em>Databases — Full Stack Development</em>. It provides a web interface and RESTful API on top of a normalized
-            MySQL relational database populated via an automated Python ETL pipeline from <strong>PubChem</strong> and <strong>UniProt</strong>.
+        <h2 class="fw-bold text-primary mb-2">About PharmaChemDB</h2>
+        <p class="text-secondary">
+            <strong>PharmaChemDB</strong> is a relational pharmaceutical informatics web application and RESTful JSON API
+            developed at the FHNW School of Life Sciences (<em>Databases &amp; Full Stack Development</em>).
+            It integrates curated drug records with automated ETL pipelines from <strong>PubChem</strong> and <strong>UniProt</strong>.
         </p>
 
-        <h5 class="mt-4 fw-semibold">Core Relational Tables</h5>
-        <ul>
-            <li><code>drug</code>: Internal pharmaceutical compound registry (ID, name, molecular formula, molecular weight).</li>
-            <li><code>pubchem_compound</code>: Chemical structure identifiers from PubChem (CID, IUPAC name, Canonical SMILES, InChIKey).</li>
-            <li><code>drug_bioactivity</code>: Quantitative and qualitative bioassay measurements (AID, SID, activity outcome, $IC_{50}/EC_{50}/K_i$ in &mu;M, PubMed ID).</li>
-            <li><code>uniprot_target</code>: Annotated macromolecular protein targets (UniProt accession, gene symbol, protein name, EC number, organism).</li>
-        </ul>
-
-        <h5 class="mt-4 fw-semibold">RESTful JSON API (+0.5 Bonus Feature)</h5>
-        <p>Third-party scripts and browsers can query drug records and linked bioactivities directly in JSON format:</p>
-        <div class="bg-light p-3 rounded border font-monospace small">
-            GET /api/drug/&lt;drug_name_or_cid&gt;<br>
-            Example: <a href="/api/drug/a" target="_blank">/api/drug/a</a>
+        <h4 class="fw-semibold mt-4 mb-3">Relational Database Architecture (<code>pharma</code>)</h4>
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Table</th>
+                        <th>Primary / Foreign Keys</th>
+                        <th>Stored Attributes &amp; Scientific Scope</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>drug</code></td>
+                        <td><code>PK: ID</code></td>
+                        <td>Internal pharmaceutical compound registry (drug name, molecular formula, molecular weight).</td>
+                    </tr>
+                    <tr>
+                        <td><code>pubchem_compound</code></td>
+                        <td><code>PK: pubchem_cid</code><br><code>FK: drug_id &rarr; drug.ID</code></td>
+                        <td>Structural &amp; physicochemical identifiers retrieved via PubChem PUG REST (IUPAC name, Canonical SMILES, InChIKey, PubChem URL).</td>
+                    </tr>
+                    <tr>
+                        <td><code>drug_bioactivity</code></td>
+                        <td><code>PK: bioactivity_id</code><br><code>FK: pubchem_cid</code><br><code>FK: target_accession</code></td>
+                        <td>Quantitative &amp; qualitative bioassay measurements (AID, SID, activity outcome, potency endpoints such as IC<sub>50</sub> / EC<sub>50</sub> / K<sub>i</sub> in &mu;M, assay type, PubMed ID).</td>
+                    </tr>
+                    <tr>
+                        <td><code>uniprot_target</code></td>
+                        <td><code>PK: target_accession</code></td>
+                        <td>Annotated macromolecular protein targets (UniProt accession, gene symbol, protein name, EC number, source organism, sequence length).</td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
+
+        <h4 class="fw-semibold mt-4 mb-2">RESTful JSON API</h4>
+        <p class="text-secondary">
+            Query compound descriptors and linked target bioactivity records programmatically in JSON format via HTTP <code>GET</code>:
+        </p>
+
+        <div class="bg-light p-3 rounded border mb-3">
+            <div class="font-monospace small fw-semibold mb-2">GET /api/drug/&lt;drug_name_or_cid&gt;</div>
+            <div class="small text-muted mb-2">Live endpoints for current database compounds:</div>
+            <ul class="small mb-0">
+                <li>Search by drug name: <a href="{{ url_for('api_drug', query='Osimertinib') }}" target="_blank"><code>/api/drug/Osimertinib</code></a></li>
+                <li>Search by PubChem CID: <a href="{{ url_for('api_drug', query='71496458') }}" target="_blank"><code>/api/drug/71496458</code></a></li>
+                <li>Search by partial name: <a href="{{ url_for('api_drug', query='tinib') }}" target="_blank"><code>/api/drug/tinib</code></a></li>
+            </ul>
+        </div>
+
+        <h4 class="fw-semibold mt-4 mb-2">Example JSON Response</h4>
+        <pre class="bg-light p-3 rounded border font-monospace small mb-0" style="overflow-x: auto;">{
+  "count": 1,
+  "query": "Osimertinib",
+  "results": [
+    {
+      "drug_id": 1,
+      "name": "Osimertinib",
+      "pubchem_cid": 71496458,
+      "molecular_formula": "C28H33N7O2",
+      "molecular_weight": 499.62,
+      "inchikey": "DUYJMQONPNNFJS-UHFFFAOYSA-N",
+      "bioactivities": [
+        {
+          "aid": 1259348,
+          "activity_outcome": "Active",
+          "activity_name": "IC50",
+          "activity_value_um": 0.012,
+          "gene_symbol": "EGFR",
+          "uniprot_accession": "P00533"
+        }
+      ]
+    }
+  ]
+}</pre>
     </div>
 </div>
 {% endblock %}
