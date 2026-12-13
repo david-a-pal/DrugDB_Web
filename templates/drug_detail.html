@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% block title %}{{ drug.name if drug else 'Drug Not Found' }} — PharmaChemDB{% endblock %}
+
+{% block content %}
+{% if drug %}
+<div class="mb-3 d-flex justify-content-between align-items-center">
+    <h2 class="fw-bold text-primary mb-0">{{ drug.name }}</h2>
+    <div>
+        {% if drug.pubchem_cid %}
+        <a href="{{ drug.pubchem_url or ('https://pubchem.ncbi.nlm.nih.gov/compound/' ~ drug.pubchem_cid) }}"
+           target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm">
+            View on PubChem (CID {{ drug.pubchem_cid }}) &#8599;
+        </a>
+        {% endif %}
+        <a href="{{ url_for('api_drug', query=drug.name) }}" target="_blank" class="btn btn-outline-secondary btn-sm">
+            JSON API
+        </a>
+    </div>
+</div>
+
+<!-- Physicochemical Properties Card -->
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-header bg-white fw-semibold">PubChem Physicochemical & Structural Identifiers</div>
+    <div class="card-body">
+        <div class="row g-3">
+            <div class="col-md-3">
+                <div class="text-muted small">Molecular Formula</div>
+                <div class="fw-semibold"><code>{{ drug.molecular_formula or '—' }}</code></div>
+            </div>
+            <div class="col-md-3">
+                <div class="text-muted small">Molecular Weight</div>
+                <div class="fw-semibold">{{ drug.molecular_weight ~ ' g/mol' if drug.molecular_weight else '—' }}</div>
+            </div>
+            <div class="col-md-3">
+                <div class="text-muted small">PubChem CID</div>
+                <div class="fw-semibold">{{ drug.pubchem_cid or '—' }}</div>
+            </div>
+            <div class="col-md-3">
+                <div class="text-muted small">InChIKey</div>
+                <div class="font-monospace small">{{ drug.inchikey or '—' }}</div>
+            </div>
+            <div class="col-12">
+                <div class="text-muted small">IUPAC Name</div>
+                <div class="small">{{ drug.iupac_name or '—' }}</div>
+            </div>
+            <div class="col-12">
+                <div class="text-muted small">Canonical SMILES</div>
+                <div class="font-monospace small text-break bg-light p-2 rounded border">{{ drug.canonical_smiles or '—' }}</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bioactivity & UniProt Target Table -->
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-white fw-semibold d-flex justify-content-between">
+        <span>Bioactivity Assays & UniProt Targets ({{ bioactivities|length }})</span>
+    </div>
+    {% if bioactivities %}
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0 small">
+            <thead class="table-light">
+                <tr>
+                    <th>Outcome</th>
+                    <th>Activity</th>
+                    <th>Value (&mu;M)</th>
+                    <th>Gene / Protein Target</th>
+                    <th>Organism</th>
+                    <th>Assay Name & Type</th>
+                    <th>External Links</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for b in bioactivities %}
+                <tr>
+                    <td>
+                        {% if b.activity_outcome and b.activity_outcome|lower == 'active' %}
+                            <span class="badge bg-success">{{ b.activity_outcome }}</span>
+                        {% elif b.activity_outcome and b.activity_outcome|lower == 'inactive' %}
+                            <span class="badge bg-secondary">{{ b.activity_outcome }}</span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark">{{ b.activity_outcome or 'N/A' }}</span>
+                        {% endif %}
+                    </td>
+                    <td class="fw-semibold">{{ b.activity_name or '—' }}</td>
+                    <td>{{ '%.4g'|format(b.activity_value_um) if b.activity_value_um is not none else '—' }}</td>
+                    <td>
+                        <div class="fw-semibold">{{ b.gene_symbol or b.target_accession or '—' }}</div>
+                        <div class="text-muted">{{ b.protein_name or '' }}</div>
+                    </td>
+                    <td><em>{{ b.organism or '—' }}</em></td>
+                    <td>
+                        <div>{{ b.assay_name }}</div>
+                        <span class="badge bg-light text-dark border">{{ b.assay_type }}</span>
+                    </td>
+                    <td class="text-nowrap">
+                        {% if b.uniprot_accession %}
+                        <a href="{{ b.uniprot_url or ('https://www.uniprot.org/uniprotkb/' ~ b.uniprot_accession) }}"
+                           target="_blank" rel="noopener" class="btn btn-xs btn-outline-info py-0 px-1">
+                            UniProt &#8599;
+                        </a>
+                        {% endif %}
+                        {% if b.aid %}
+                        <a href="https://pubchem.ncbi.nlm.nih.gov/bioassay/{{ b.aid }}"
+                           target="_blank" rel="noopener" class="btn btn-xs btn-outline-dark py-0 px-1">
+                            AID {{ b.aid }} &#8599;
+                        </a>
+                        {% endif %}
+                        {% if b.pubmed_id %}
+                        <a href="https://pubmed.ncbi.nlm.nih.gov/{{ b.pubmed_id }}/"
+                           target="_blank" rel="noopener" class="btn btn-xs btn-outline-secondary py-0 px-1">
+                            PubMed &#8599;
+                        </a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="card-body text-muted">No bioactivity assay records linked to this compound.</div>
+    {% endif %}
+</div>
+{% else %}
+<div class="alert alert-danger">Drug record not found.</div>
+{% endif %}
+{% endblock %}

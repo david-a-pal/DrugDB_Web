@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}About & REST API — PharmaChemDB{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-body p-4">
+        <h2 class="fw-bold text-primary">About PharmaChemDB</h2>
+        <p>
+            <strong>PharmaChemDB</strong> was developed for the FHNW School of Life Sciences course
+            <em>Databases — Full Stack Development</em>. It provides a web interface and RESTful API on top of a normalized
+            MySQL relational database populated via an automated Python ETL pipeline from <strong>PubChem</strong> and <strong>UniProt</strong>.
+        </p>
+
+        <h5 class="mt-4 fw-semibold">Core Relational Tables</h5>
+        <ul>
+            <li><code>drug</code>: Internal pharmaceutical compound registry (ID, name, molecular formula, molecular weight).</li>
+            <li><code>pubchem_compound</code>: Chemical structure identifiers from PubChem (CID, IUPAC name, Canonical SMILES, InChIKey).</li>
+            <li><code>drug_bioactivity</code>: Quantitative and qualitative bioassay measurements (AID, SID, activity outcome, $IC_{50}/EC_{50}/K_i$ in &mu;M, PubMed ID).</li>
+            <li><code>uniprot_target</code>: Annotated macromolecular protein targets (UniProt accession, gene symbol, protein name, EC number, organism).</li>
+        </ul>
+
+        <h5 class="mt-4 fw-semibold">RESTful JSON API (+0.5 Bonus Feature)</h5>
+        <p>Third-party scripts and browsers can query drug records and linked bioactivities directly in JSON format:</p>
+        <div class="bg-light p-3 rounded border font-monospace small">
+            GET /api/drug/&lt;drug_name_or_cid&gt;<br>
+            Example: <a href="/api/drug/a" target="_blank">/api/drug/a</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}PharmaChemDB — Home{% endblock %}
+
+{% block content %}
+<div class="p-4 p-md-5 mb-4 bg-white rounded-3 shadow-sm border">
+    <div class="col-lg-10 mx-auto text-center">
+        <h1 class="display-5 fw-bold text-primary">PharmaChemDB</h1>
+        <p class="lead text-secondary mt-3">
+            An integrated relational database linking pharmaceutical drug candidates with
+            <strong>PubChem</strong> physicochemical descriptors and <strong>UniProt</strong> protein target bioactivity assays.
+        </p>
+
+        <!-- Search Form -->
+        <form action="{{ url_for('results') }}" method="get" class="row g-2 justify-content-center mt-4">
+            <div class="col-md-3">
+                <select name="type" class="form-select form-select-lg">
+                    <option value="all" selected>All Fields</option>
+                    <option value="target">Target / Gene Only</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <input type="text" name="q" class="form-control form-control-lg"
+                       placeholder="Search drug name, PubChem CID, InChIKey, or gene (e.g. EGFR)..." required>
+            </div>
+            <div class="col-md-2 d-grid">
+                <button type="submit" class="btn btn-primary btn-lg fw-semibold">Go</button>
+            </div>
+        </form>
+        <div class="mt-2 small text-muted">
+            Or <a href="{{ url_for('results') }}">browse all drugs in the database</a>
+        </div>
+    </div>
+</div>
+
+<!-- Database Entry Statistics -->
+<div class="row g-3 mb-4 text-center">
+    <div class="col-6 col-md-3">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+                <h2 class="fw-bold text-primary mb-0">{{ drug_count }}</h2>
+                <p class="text-muted small mb-0">Drugs</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+                <h2 class="fw-bold text-success mb-0">{{ compound_count }}</h2>
+                <p class="text-muted small mb-0">PubChem Compounds</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+                <h2 class="fw-bold text-info mb-0">{{ target_count }}</h2>
+                <p class="text-muted small mb-0">UniProt Targets</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+                <h2 class="fw-bold text-warning mb-0">{{ bioactivity_count }}</h2>
+                <p class="text-muted small mb-0">Bioactivity Records</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick-Browse Table -->
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-white fw-semibold">
+        Quick Browse — Top Annotated Drugs
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Drug Name</th>
+                    <th>Formula</th>
+                    <th>Molecular Weight (g/mol)</th>
+                    <th>PubChem CID</th>
+                    <th>Bioassays</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for d in sample_drugs %}
+                <tr>
+                    <td class="fw-semibold">
+                        <a href="{{ url_for('drug_detail', drug_id=d.ID) }}" class="text-decoration-none">{{ d.name }}</a>
+                    </td>
+                    <td><code>{{ d.molecular_formula or '—' }}</code></td>
+                    <td>{{ d.molecular_weight or '—' }}</td>
+                    <td>
+                        {% if d.pubchem_cid %}
+                        <a href="https://pubchem.ncbi.nlm.nih.gov/compound/{{ d.pubchem_cid }}" target="_blank" rel="noopener">
+                            {{ d.pubchem_cid }} &#8599;
+                        </a>
+                        {% else %}—{% endif %}
+                    </td>
+                    <td><span class="badge bg-secondary">{{ d.assay_count }}</span></td>
+                    <td>
+                        <a href="{{ url_for('drug_detail', drug_id=d.ID) }}" class="btn btn-sm btn-outline-primary">Details</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
