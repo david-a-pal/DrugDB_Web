@@ -43,10 +43,12 @@
                 <div class="text-muted small">IUPAC Name</div>
                 <div class="small">{{ drug.iupac_name or '—' }}</div>
             </div>
+            {% if drug.canonical_smiles %}
             <div class="col-12">
                 <div class="text-muted small">Canonical SMILES</div>
-                <div class="font-monospace small text-break bg-light p-2 rounded border">{{ drug.canonical_smiles or '—' }}</div>
+                <div class="font-monospace small text-break bg-light p-2 rounded border">{{ drug.canonical_smiles }}</div>
             </div>
+            {% endif %}
         </div>
     </div>
 </div>

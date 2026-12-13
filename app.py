@@ -197,7 +197,10 @@ def drug_detail(drug_id):
             FROM drug_bioactivity b
             LEFT JOIN uniprot_target u ON b.target_accession = u.target_accession
             WHERE b.pubchem_cid = %s
-            ORDER BY FIELD(LOWER(b.activity_outcome), 'active', 'inconclusive', 'unspecified', 'inactive'),
+            ORDER BY (b.target_accession IS NOT NULL AND b.activity_value_um IS NOT NULL) DESC,
+                     (b.target_accession IS NOT NULL OR b.activity_value_um IS NOT NULL) DESC,
+                     FIELD(LOWER(b.activity_outcome), 'active', 'inconclusive', 'unspecified', 'inactive'),
+                     (b.activity_value_um IS NULL) ASC,
                      b.activity_value_um ASC
         """, (drug['pubchem_cid'],))
         bioactivities = cursor.fetchall()
@@ -256,6 +259,10 @@ def api_drug(query):
                 FROM drug_bioactivity b
                 LEFT JOIN uniprot_target u ON b.target_accession = u.target_accession
                 WHERE b.pubchem_cid = %s
+                ORDER BY (b.target_accession IS NOT NULL AND b.activity_value_um IS NOT NULL) DESC,
+                         (b.target_accession IS NOT NULL OR b.activity_value_um IS NOT NULL) DESC,
+                         (b.activity_value_um IS NULL) ASC,
+                         b.activity_value_um ASC
                 LIMIT 50
             """, (item['pubchem_cid'],))
             item['bioactivities'] = cursor.fetchall()
