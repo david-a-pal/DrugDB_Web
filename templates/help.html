@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Help & User Guide — PharmaChemDB{% endblock %}
+
+{% block content %}
+<div class="card mb-4">
+    <div class="card-body p-4">
+        <h2 class="fw-bold text-primary mb-2">Help &amp; User Guide</h2>
+        <p class="text-secondary">
+            Step-by-step instructions for searching compounds, interpreting biochemical assay readouts,
+            and accessing data programmatically in <strong>PharmaChemDB</strong>.
+        </p>
+
+        <h4 class="fw-semibold mt-4 mb-2">1. Searching &amp; Browsing Compounds</h4>
+        <ul class="text-secondary">
+            <li><strong>Multi-Field Search:</strong> Use the search bar on the Home page or top navigation bar to search by <em>drug name</em> (e.g., <code>Osimertinib</code>), <em>PubChem CID</em> (e.g., <code>71496458</code>), <em>InChIKey</em>, <em>UniProt accession</em> (e.g., <code>P00533</code>), or <em>gene symbol</em> (e.g., <code>EGFR</code>).</li>
+            <li><strong>Partial Matching:</strong> Substring queries such as <code>tinib</code> return all matching EGFR tyrosine kinase inhibitors in the registry.</li>
+            <li><strong>Browse All Drugs:</strong> Click <strong>Browse All Drugs</strong> in the top bar (or leave the search box empty and click <strong>Go</strong>) to inspect the complete compound catalog and summary charts.</li>
+        </ul>
+
+        <h4 class="fw-semibold mt-4 mb-2">2. Interpreting Search Result Visualizations</h4>
+        <ul class="text-secondary">
+            <li><strong>Bioactivity Outcomes Chart:</strong> Summarizes assay classifications across matched records (<em>Active</em>, <em>Inactive</em>, <em>Inconclusive</em>, and <em>Unspecified</em>) as standardized by PubChem BioAssay.</li>
+            <li><strong>Assay Coverage per Compound:</strong> Stacked bar chart comparing target-annotated vs. phenotypic/unannotated bioassays for each compound.</li>
+        </ul>
+
+        <h4 class="fw-semibold mt-4 mb-2">3. Compound Detail Pages &amp; Potency Metrics</h4>
+        <p class="text-secondary">
+            Clicking any drug name opens its dedicated detail page (<code>/drug/&lt;id&gt;</code>):
+        </p>
+        <div class="table-responsive mb-3">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Metric / Identifier</th>
+                        <th>Scientific Meaning &amp; Source</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>IC<sub>50</sub> / EC<sub>50</sub></strong></td>
+                        <td>Half-maximal inhibitory or effective concentration in micromolar (&mu;M); lower values indicate higher biochemical potency.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>K<sub>i</sub> / K<sub>d</sub></strong></td>
+                        <td>Equilibrium inhibition or dissociation constant (&mu;M) quantifying binding affinity to the macromolecular target.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>PubChem AID</strong></td>
+                        <td>Unique PubChem BioAssay identifier linking directly to the primary experimental protocol and deposited screening table.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>UniProt Accession</strong></td>
+                        <td>Curated protein target identifier linking to sequence, domain, and functional annotations in UniProtKB.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="text-secondary small mb-0">
+            <strong>Note on Table Ordering:</strong> Assays annotated with both a specific UniProt protein target and a quantitative &mu;M potency value are prioritized at the top of each compound's bioactivity table, sorted from highest potency (lowest &mu;M) onward.
+        </p>
+    </div>
+</div>
+{% endblock %}

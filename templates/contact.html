@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Contact — PharmaChemDB{% endblock %}
+
+{% block content %}
+<div class="card mb-4">
+    <div class="card-body p-4">
+        <h2 class="fw-bold text-primary mb-2">Contact &amp; Attribution</h2>
+        <p class="text-secondary">
+            Questions, bug reports, dataset suggestions, or collaboration inquiries regarding <strong>PharmaChemDB</strong>
+            are welcome.
+        </p>
+
+        <div class="table-responsive mt-3 mb-4">
+            <table class="table table-striped">
+                <tbody>
+                    <tr>
+                        <th style="width: 220px;">Developer</th>
+                        <td>D&aacute;vid P&aacute;l, PhD — MSc Student in Data Science in Life Sciences</td>
+                    </tr>
+                    <tr>
+                        <th>Email</th>
+                        <td><a href="mailto:david.pal@students.fhnw.ch">david.pal@students.fhnw.ch</a></td>
+                    </tr>
+                    <tr>
+                        <th>Institution</th>
+                        <td>FHNW — University of Applied Sciences and Arts Northwestern Switzerland, School of Life Sciences (Muttenz)</td>
+                    </tr>
+                    <tr>
+                        <th>Course Context</th>
+                        <td>Databases &mdash; Full Stack Web Development</td>
+                    </tr>
+                    <tr>
+                        <th>Source Code &amp; Issues</th>
+                        <td>
+                            <a href="https://github.com/david-a-pal/DrugDB_Web" target="_blank" rel="noopener">
+                                github.com/david-a-pal/DrugDB_Web &nearr;
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Primary Data Sources</th>
+                        <td>
+                            <a href="https://pubchem.ncbi.nlm.nih.gov/" target="_blank" rel="noopener">NCBI PubChem</a> &amp;
+                            <a href="https://www.uniprot.org/" target="_blank" rel="noopener">UniProtKB</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h4 class="fw-semibold mb-2">How to Report an Issue or Request Data</h4>
+        <p class="text-secondary mb-3">
+            For technical issues with the Flask web application, SQL schema dump, or RESTful JSON API, please open an issue
+            directly on the GitHub repository so that steps to reproduce and API responses can be tracked transparently.
+        </p>
+
+        <div class="d-flex gap-2">
+            <a href="https://github.com/david-a-pal/DrugDB_Web/issues" target="_blank" rel="noopener" class="btn btn-primary">
+                Open a GitHub Issue &nearr;
+            </a>
+            <a href="{{ url_for('about') }}" class="btn btn-outline-secondary">
+                View Schema &amp; API Docs
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

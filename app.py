@@ -167,7 +167,7 @@ def results():
     )
 
 
-# (+0.5 Bonus) Consecutive Detail Page for a specific Drug, its PubChem descriptors, and UniProt targets
+# Consecutive Detail Page for a specific Drug, its PubChem descriptors, and UniProt targets
 @app.route('/drug/<int:drug_id>')
 def drug_detail(drug_id):
     conn = mysql.connect()
@@ -220,13 +220,13 @@ def drug_detail(drug_id):
     )
 
 
-# (+0.5 Bonus) About / Help / Schema Documentation Page
+# About Page
 @app.route('/about')
 def about():
     return render_template('about.html')
 
 
-# (+0.5 Bonus) RESTful API Endpoint returning JSON directly via URL
+# RESTful API Endpoint returning JSON directly via URL
 @app.route('/api/drug/<query>', methods=['GET'])
 def api_drug(query):
     conn = mysql.connect()
@@ -279,5 +279,16 @@ def api_drug(query):
     })
 
 
-if __name__ == '__main__':
+
+@app.route("/help")
+def help_page():
+    return render_template("help.html")
+
+
+@app.route("/contact")
+def contact_page():
+    return render_template("contact.html")
+
+
+if __name__ == "__main__":
     app.run(debug=True)

@@ -24,8 +24,9 @@
                     <a class="nav-link" href="{{ url_for('results') }}">Browse All Drugs</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ url_for('about') }}">About & API Docs</a>
-                </li>
+                    <a class="nav-link" href="{{ url_for('about') }}">About &amp; API Docs</a></li>
+                <li class=\"nav-item\"><a class="nav-link" href="{{ url_for('help_page') }}">Help</a></li>
+                <li class=\"nav-item\"><a class="nav-link" href="{{ url_for('contact_page') }}">Contact</a></li>
             </ul>
             <form class="d-flex" action="{{ url_for('results') }}" method="get">
                 <input class="form-control form-control-sm me-2" type="search" name="q" placeholder="Drug, CID, or Gene..." aria-label="Search">
