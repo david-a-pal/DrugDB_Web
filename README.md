@@ -1,6 +1,6 @@
 # PharmaChemDB (`DrugDB_Web`)
 
-Full-stack web application and RESTful API built with **Python (Flask)**, **MySQL)**, **HTML5/Jinja2**, **custom CSS**, and **Chart.js** for exploring pharmaceutical compounds integrated with **PubChem** physicochemical descriptors and **UniProt** target bioactivity data.
+Full-stack web application and RESTful API built with **Python (Flask)**, **MySQL**, **HTML5/Jinja2**, **custom CSS**, and **Chart.js** for exploring pharmaceutical compounds integrated with **PubChem** physicochemical descriptors and **UniProt** target bioactivity data.
 
 ## Features
 - **Home Dashboard (``/``)**: Live relational table statistics, multi-field search bar (drug name, PubChem CID, InChIKey, UniProt accession, gene symbol), and quick-browse top annotated compounds.
@@ -26,4 +26,4 @@ Full-stack web application and RESTful API built with **Python (Flask)**, **MySQ
    ```bash
    python app.py
    ```
-   Open `http://127.0.0.1:5000` in your browser.
+5. Open `http://127.0.0.1:5000` in your browser.
